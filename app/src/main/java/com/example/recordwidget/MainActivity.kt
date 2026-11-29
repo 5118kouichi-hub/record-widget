@@ -633,7 +633,7 @@ class MainActivity : AppCompatActivity() {
     private fun cropJacket(id: String, picture: android.graphics.Bitmap) {
         val view = SquareCropView(this, picture)
         val hint = android.widget.TextView(this).apply {
-            text = "枠をドラッグで移動、2本指で大きさを変えられます"
+            text = "四角い枠を指で動かして場所を、角をドラッグして大きさを決めます（写真は動きません）"
             val p = (20 * resources.displayMetrics.density).toInt()
             setPadding(p, p / 3, p, p / 3)
         }

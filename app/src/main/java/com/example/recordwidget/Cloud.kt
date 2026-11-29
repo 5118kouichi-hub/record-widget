@@ -33,7 +33,10 @@ class Cloud(ctx: Context) {
         val trackCount: Int,
     )
 
-    data class SharedTrack(val id: String, val title: String, val path: String)
+    data class SharedTrack(val id: String, val title: String, val path: String, val artPath: String? = null)
+
+    /** One track to upload: its title, audio file and (optional) square jacket picture (JPEG). */
+    data class Upload(val title: String, val audio: File, val art: File?)
 
     private val prefs = ctx.applicationContext.getSharedPreferences("cloud", Context.MODE_PRIVATE)
 
@@ -148,11 +151,16 @@ class Cloud(ctx: Context) {
 
     fun tracks(listId: String): List<SharedTrack> {
         val arr = JSONArray(
-            rest("GET", "/rest/v1/playlist_tracks?select=id,title,storage_path&playlist_id=eq.$listId&order=position"),
+            rest("GET", "/rest/v1/playlist_tracks?select=*&playlist_id=eq.$listId&order=position"),
         )
         return (0 until arr.length()).map { i ->
             val o = arr.getJSONObject(i)
-            SharedTrack(o.getString("id"), o.getString("title"), o.getString("storage_path"))
+            SharedTrack(
+                o.getString("id"),
+                o.getString("title"),
+                o.getString("storage_path"),
+                o.optString("art_path").takeIf { it.isNotEmpty() && it != "null" },
+            )
         }
     }
 
@@ -163,7 +171,7 @@ class Cloud(ctx: Context) {
      * Creates a list and uploads the audio files. On failure everything already made is
      * removed again, so no half list is left behind.
      */
-    fun createList(title: String, public: Boolean, items: List<Pair<String, File>>, onProgress: (Int) -> Unit) {
+    fun createList(title: String, public: Boolean, items: List<Upload>, onProgress: (Int) -> Unit) {
         val owner = uid()
         val created = JSONArray(
             rest(
@@ -177,15 +185,28 @@ class Cloud(ctx: Context) {
         val uploaded = mutableListOf<String>()
         try {
             val rows = JSONArray()
-            items.forEachIndexed { i, (name, file) ->
+            items.forEachIndexed { i, item ->
                 onProgress(i)
                 val path = "$owner/$listId/$i.m4a"
-                upload(path, file)
+                upload(path, item.audio)
                 uploaded += path
-                rows.put(
-                    JSONObject().put("playlist_id", listId).put("position", i)
-                        .put("title", name.take(80)).put("storage_path", path).put("size_bytes", file.length()),
-                )
+                val row = JSONObject().put("playlist_id", listId).put("position", i)
+                    .put("title", item.title.take(80)).put("storage_path", path).put("size_bytes", item.audio.length())
+                // The jacket is a bonus: if the project is not set up for pictures yet, skip it.
+                item.art?.let { art ->
+                    val artPath = "$owner/$listId/$i.jpg"
+                    val ok = try {
+                        upload(artPath, art, "image/jpeg")
+                        true
+                    } catch (e: CloudException) {
+                        false
+                    }
+                    if (ok) {
+                        uploaded += artPath
+                        row.put("art_path", artPath)
+                    }
+                }
+                rows.put(row)
             }
             rest("POST", "/rest/v1/playlist_tracks", rows)
             // Shown to others only once every track is there.
@@ -198,7 +219,7 @@ class Cloud(ctx: Context) {
     }
 
     fun deleteList(listId: String) {
-        val paths = tracks(listId).map { it.path }
+        val paths = tracks(listId).flatMap { listOfNotNull(it.path, it.artPath) }
         removeFiles(paths)
         rest("DELETE", "/rest/v1/playlists?id=eq.$listId")
     }
@@ -230,11 +251,11 @@ class Cloud(ctx: Context) {
         }
     }
 
-    private fun upload(path: String, file: File) {
+    private fun upload(path: String, file: File, type: String = "audio/mp4") {
         request(
             "POST",
             "/storage/v1/object/audio/$path",
-            Body("audio/mp4", file.length()) { out -> file.inputStream().use { it.copyTo(out) } },
+            Body(type, file.length()) { out -> file.inputStream().use { it.copyTo(out) } },
             auth = token(),
         )
     }

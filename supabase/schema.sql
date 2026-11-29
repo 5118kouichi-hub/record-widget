@@ -125,3 +125,5 @@ create policy "listen to own or public" on storage.objects for select to authent
                where t.storage_path = name and p.is_public)));
 create policy "delete own or admin" on storage.objects for delete to authenticated
   using (bucket_id = 'audio' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
+
+-- (later) jackets for shared tracks: see migration_002_jackets.sql

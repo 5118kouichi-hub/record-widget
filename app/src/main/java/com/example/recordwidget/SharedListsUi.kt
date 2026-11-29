@@ -315,14 +315,45 @@ class SharedListsUi(
                 when {
                     name.isEmpty() -> toast("リストの名前を入れてください")
                     chosen.isEmpty() -> toast("曲を1つ以上選んでください")
-                    else -> upload(name, publicSwitch.isChecked, chosen.map { it.title to store.fileFor(it) })
+                    else -> upload(name, publicSwitch.isChecked, chosen)
                 }
             }
             .show()
     }
 
-    private fun upload(name: String, public: Boolean, items: List<Pair<String, java.io.File>>) {
-        val total = items.sumOf { it.second.length() }
+    /** The track's jacket as a JPEG to upload (square art, or the round label picture). */
+    private fun artToUpload(t: Track): java.io.File? {
+        val art = java.io.File(activity.filesDir, "art/${t.id}.jpg")
+        if (art.isFile) return art
+        val round = TrackStore(activity.filesDir).thumbFor(t.id)
+        if (!round.isFile) return null
+        val bmp = android.graphics.BitmapFactory.decodeFile(round.path) ?: return null
+        val flat = android.graphics.Bitmap.createBitmap(bmp.width, bmp.height, android.graphics.Bitmap.Config.RGB_565)
+        android.graphics.Canvas(flat).apply { drawColor(0xFF101010.toInt()); drawBitmap(bmp, 0f, 0f, null) }
+        val out = java.io.File(activity.cacheDir, "upload-art-${t.id}.jpg")
+        out.outputStream().use { flat.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }
+        return out
+    }
+
+    /** Puts a shared track's jacket on this phone (for 聴く / ダウンロード). Off the main thread. */
+    private fun fetchArt(t: Cloud.SharedTrack, localId: String) {
+        val path = t.artPath ?: return
+        try {
+            val tmp = java.io.File(activity.cacheDir, "art-$localId.jpg")
+            cloud.download(path, tmp)
+            val bmp = android.graphics.BitmapFactory.decodeFile(tmp.path)
+            tmp.delete()
+            if (bmp != null) Thumbnails.save(bmp, TrackStore(activity.filesDir).thumbFor(localId))
+        } catch (e: Exception) {
+            // no picture is fine
+        }
+    }
+
+    private fun upload(name: String, public: Boolean, chosen: List<Track>) {
+        val store = TrackStore(activity.filesDir)
+        val audioFiles = chosen.map { store.fileFor(it) }
+        val total = audioFiles.sumOf { it.length() }
+        val itemsCount = chosen.size
         val progress = screen.text("準備中…", 15f, s.text).apply { setPadding(dp(24), dp(20), dp(24), dp(8)) }
         val dialog = AlertDialog.Builder(activity)
             .setTitle("アップロード中")
@@ -336,8 +367,9 @@ class SharedListsUi(
                     "保存場所がいっぱいです（使用 ${mb(used)}MB / 1000MB、このリストは ${mb(total)}MB）。古いリストを消してください",
                 )
             }
+            val items = chosen.mapIndexed { i, t -> Cloud.Upload(t.title, audioFiles[i], artToUpload(t)) }
             cloud.createList(name, public, items) { i ->
-                activity.runOnUiThread { progress.text = "${i + 1} / ${items.size} 曲目を送っています…" }
+                activity.runOnUiThread { progress.text = "${i + 1} / $itemsCount 曲目を送っています…" }
             }
             used + total
         }, onError = { msg ->
@@ -448,6 +480,7 @@ class SharedListsUi(
                 val fileName = "$id.$ext"
                 val out = java.io.File(activity.filesDir, "tracks/$fileName")
                 cloud.download(t.path, out)
+                fetchArt(t, id)
                 store.add(Track(id, t.title, fileName))
                 // the streamed copy (from 聴く) is no longer needed
                 if (store.all().any { it.id == CLOUD_PREFIX + t.id }) store.remove(CLOUD_PREFIX + t.id)
@@ -471,7 +504,10 @@ class SharedListsUi(
         background({
             val signed = tracks.map { t -> t to cloud.signedUrl(t.path) }
             val store = TrackStore(activity.filesDir)
-            for ((t, url) in signed) store.putRemote(CLOUD_PREFIX + t.id, t.title, url)
+            for ((t, url) in signed) {
+                store.putRemote(CLOUD_PREFIX + t.id, t.title, url)
+                if (!store.thumbFor(CLOUD_PREFIX + t.id).isFile) fetchArt(t, CLOUD_PREFIX + t.id)
+            }
             CLOUD_PREFIX + tracks.first().id
         }) { firstId ->
             onLibraryChanged()

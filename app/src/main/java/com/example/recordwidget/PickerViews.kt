@@ -43,6 +43,7 @@ class FineScrubber(context: Context) : View(context) {
     private var anchorUs = 0L
     private var downX = 0f
     private var lastX = 0f
+    private var restX = 0f
     private val handler = Handler(Looper.getMainLooper())
     private val enterFine = Runnable {
         if (durationUs <= FINE_SPAN_US) return@Runnable // short video: already fine
@@ -80,7 +81,7 @@ class FineScrubber(context: Context) : View(context) {
             c.drawLine(padL, y, padR, y, track)
             c.drawLine(padL, y, x, y, done)
             c.drawCircle(x, y, dp(10f), knob)
-            c.drawText("指を止めると拡大", width / 2f, dp(14f), label.apply { alpha = 150 })
+            c.drawText("指を2秒止めると拡大", width / 2f, dp(14f), label.apply { alpha = 150 })
         } else {
             // Zoomed: ticks every second slide under a fixed knob.
             c.drawLine(padL, y, padR, y, track)
@@ -94,7 +95,7 @@ class FineScrubber(context: Context) : View(context) {
             }
             c.drawLine(width / 2f - dp(30f), y, width / 2f + dp(30f), y, window)
             c.drawCircle(width / 2f, y, dp(10f), knob)
-            c.drawText("拡大中：ゆっくり動かして場面を合わせる", width / 2f, dp(14f), label.apply { alpha = 255 })
+            c.drawText("拡大中：バーごと指で動かして場面を合わせる", width / 2f, dp(14f), label.apply { alpha = 255 })
         }
     }
 
@@ -107,21 +108,24 @@ class FineScrubber(context: Context) : View(context) {
                 parent?.requestDisallowInterceptTouchEvent(true)
                 downX = e.x
                 lastX = e.x
+                restX = e.x
                 fine = false
                 setPosition((((e.x - padL) / w).coerceIn(0f, 1f) * durationUs).toLong())
                 onChange?.invoke(positionUs, false)
                 handler.postDelayed(enterFine, HOLD_MS)
             }
             MotionEvent.ACTION_MOVE -> {
-                if (abs(e.x - lastX) > dp(3f)) {
-                    // still moving: postpone the zoom until the finger rests again
+                if (!fine && abs(e.x - restX) > dp(4f)) {
+                    // the finger moved: the 2 s of complete stillness start again from here
+                    restX = e.x
                     handler.removeCallbacks(enterFine)
                     handler.postDelayed(enterFine, HOLD_MS)
                 }
                 lastX = e.x
                 val us = if (fine) {
-                    // the bar now spans FINE_SPAN_US: finger and picture move slowly
-                    anchorUs + ((e.x - anchorX) / w * FINE_SPAN_US).toLong()
+                    // Zoomed: the bar spans FINE_SPAN_US and moves WITH the finger, like
+                    // dragging a film strip (slide right = the strip goes right = earlier).
+                    anchorUs - ((e.x - anchorX) / w * FINE_SPAN_US).toLong()
                 } else {
                     (((e.x - padL) / w).coerceIn(0f, 1f) * durationUs).toLong()
                 }
@@ -150,7 +154,7 @@ class FineScrubber(context: Context) : View(context) {
     }
 
     private companion object {
-        const val HOLD_MS = 450L
+        const val HOLD_MS = 2000L // finger completely still for 2 s = zoom
         const val FINE_SPAN_US = 10_000_000f // 10 s across the whole bar while zoomed
     }
 }
@@ -173,6 +177,20 @@ class SquareCropView(context: Context, private val src: Bitmap) : View(context) 
     private val grid = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x66FFFFFF; strokeWidth = density }
     private var lastX = 0f
     private var lastY = 0f
+    /** Which corner is being dragged (0..3) to resize, or -1 = moving the whole box. */
+    private var corner = -1
+    private val handle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        color = 0xFFE0A526.toInt()
+        strokeWidth = 4f * density
+        strokeCap = Paint.Cap.ROUND
+    }
+
+    private fun cornerAt(x: Float, y: Float): Int {
+        val r = 28 * density
+        val pts = arrayOf(crop.left to crop.top, crop.right to crop.top, crop.right to crop.bottom, crop.left to crop.bottom)
+        return pts.indexOfFirst { (cx, cy) -> abs(x - cx) < r && abs(y - cy) < r }
+    }
 
     private val scaler = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
         override fun onScale(d: ScaleGestureDetector): Boolean {
@@ -198,7 +216,8 @@ class SquareCropView(context: Context, private val src: Bitmap) : View(context) 
         val iw = src.width * scale
         val ih = src.height * scale
         image.set((w - iw) / 2, (h - ih) / 2, (w + iw) / 2, (h + ih) / 2)
-        val side = min(iw, ih)
+        // start with a box smaller than the picture, so it is clearly the box that moves
+        val side = min(iw, ih) * 0.7f
         crop.set(image.centerX() - side / 2, image.centerY() - side / 2, image.centerX() + side / 2, image.centerY() + side / 2)
     }
 
@@ -231,6 +250,14 @@ class SquareCropView(context: Context, private val src: Bitmap) : View(context) 
             c.drawLine(crop.left, y, crop.right, y, grid)
         }
         c.drawRect(crop, frame)
+        val l = 18 * density
+        for ((cx, cy, sx, sy) in listOf(
+            arrayOf(crop.left, crop.top, 1f, 1f), arrayOf(crop.right, crop.top, -1f, 1f),
+            arrayOf(crop.right, crop.bottom, -1f, -1f), arrayOf(crop.left, crop.bottom, 1f, -1f),
+        )) {
+            c.drawLine(cx, cy, cx + sx * l, cy, handle)
+            c.drawLine(cx, cy, cx, cy + sy * l, handle)
+        }
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -238,13 +265,32 @@ class SquareCropView(context: Context, private val src: Bitmap) : View(context) 
         parent?.requestDisallowInterceptTouchEvent(true)
         scaler.onTouchEvent(e)
         when (e.actionMasked) {
-            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_UP -> {
+            MotionEvent.ACTION_DOWN -> {
                 lastX = e.x
                 lastY = e.y
+                corner = cornerAt(e.x, e.y)
+            }
+            MotionEvent.ACTION_POINTER_UP -> {
+                lastX = e.x
+                lastY = e.y
+                corner = -1
             }
             MotionEvent.ACTION_MOVE -> if (!scaler.isInProgress && e.pointerCount == 1) {
-                crop.offset(e.x - lastX, e.y - lastY)
-                keepInside()
+                if (corner >= 0) {
+                    // drag a corner: the opposite corner stays, the box stays square
+                    val ax = if (corner == 0 || corner == 3) crop.right else crop.left
+                    val ay = if (corner == 0 || corner == 1) crop.bottom else crop.top
+                    val maxW = if (corner == 0 || corner == 3) ax - image.left else image.right - ax
+                    val maxH = if (corner == 0 || corner == 1) ay - image.top else image.bottom - ay
+                    val side = max(abs(e.x - ax), abs(e.y - ay)).coerceIn(48 * density, min(maxW, maxH))
+                    val l = if (corner == 0 || corner == 3) ax - side else ax
+                    val t = if (corner == 0 || corner == 1) ay - side else ay
+                    crop.set(l, t, l + side, t + side)
+                } else {
+                    // drag inside: the box moves with the finger, the picture stays still
+                    crop.offset(e.x - lastX, e.y - lastY)
+                    keepInside()
+                }
                 lastX = e.x
                 lastY = e.y
                 invalidate()
