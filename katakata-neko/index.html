@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>カタカタ猫</title>
-<meta name="claude:search" content="適当にキーを叩くだけで、コードエディタ風の画面にきれいなJavaScriptが書き上がっていく遊び。書き終えて Alt+D を押すと実行され、ドット絵の猫と意味のないひとことが出て終わる。Hacker Typer 風のジョークサイト。VS Code風の見た目で、スマホではタップでも打てる。">
+<meta name="claude:search" content="適当にキーを叩くだけで、コードエディタ風の画面にきれいなJavaScriptが書き上がっていく遊び。書き終えて Alt+D を押すと実行され、2026年に流行ったネットミームのアスキーアートかドット絵の猫が、ひとことと一緒に出て終わる。Hacker Typer 風のジョークサイト。VS Code風の見た目で、スマホではタップでも打てる。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono&display=swap">
 <style>
 :root{color-scheme:light dark;
@@ -32,8 +32,8 @@ kbd{font:13px "JetBrains Mono",monospace;margin-left:6px}
 .act svg:first-child{color:var(--ink)}
 aside{background:var(--side);border-right:1px solid var(--line);font-size:13px}
 aside p{margin:0;padding:10px 16px;color:var(--dim)}
-aside div{padding:3px 16px 3px 24px}
-aside .on{background:var(--sel)}
+aside button{display:block;width:100%;height:32px;text-align:left;padding:0 16px 0 24px}
+aside button:hover,aside .on{background:var(--sel)}
 i{font-style:normal;color:light-dark(#8a6d00,#e8d44d);font:bold 13px monospace;margin-right:7px}
 main{display:grid;grid-template:minmax(0,1fr) 148px / minmax(0,1fr)}
 main.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -41,7 +41,7 @@ main.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .tabs{background:var(--side);height:36px;flex:none;display:flex;border-bottom:1px solid var(--line)}
 .tabs span{background:var(--bg);border-top:2px solid var(--blue);border-right:1px solid var(--line);padding:5px 16px;font-size:13px;white-space:nowrap}
 #ed{flex:1;overflow:auto;position:relative;cursor:text;outline:0}
-#code{margin:0;padding:8px 0 40px;font:14px/21px "JetBrains Mono",Consolas,Menlo,"Hiragino Sans","Noto Sans JP",monospace;min-width:max-content;tab-size:2}
+#code{margin:0;padding:8px 0 40px;font:14px/21px "JetBrains Mono",Consolas,Menlo,"Hiragino Sans","Noto Sans JP",monospace;min-width:max-content;tab-size:2;font-variant-ligatures:none}
 #code div{height:21px;padding-right:32px;white-space:pre}
 #code div::before{content:attr(data-n);display:inline-block;width:48px;padding-right:18px;text-align:right;color:var(--dim)}
 #code .now{background:var(--cur)}
@@ -54,9 +54,11 @@ main.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #hint{position:absolute;right:16px;bottom:16px;left:16px;margin-left:auto;width:fit-content;background:var(--side);border:1px solid var(--line);box-shadow:0 3px 12px #0004;padding:12px 16px;pointer-events:none}
 #out{background:#9ddcec;color:#33262a;border-left:1px solid var(--line)}
 #out .tabs{color:var(--ink)}
-#stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5%;padding:16px;background:linear-gradient(#9ddcec 72%,#f7d774 72%);overflow:hidden}
+#stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;background:linear-gradient(#9ddcec 72%,#f7d774 72%);overflow:hidden}
+#tab{font-weight:400}
+#aa{margin:0;font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-variant-ligatures:none;line-height:1.2;white-space:pre}
 #cv{height:60%;aspect-ratio:1;max-width:90%;object-fit:contain;image-rendering:pixelated}
-#say{margin:0;font:clamp(24px,3.4vw,46px)/1.25 DotGothic16,monospace;text-align:center;min-height:1.25em;background:#fff;padding:8px 20px;border:4px solid #33262a}
+#say{margin:0;font:clamp(24px,3.4vw,46px)/1.25 DotGothic16,monospace;text-align:center;white-space:nowrap;flex:none;background:#fff;color:#33262a;padding:8px 20px;border:4px solid #33262a}
 #term{grid-column:1/-1;border-top:1px solid var(--line);overflow:auto;padding:8px 16px;font:13px/20px "JetBrains Mono","Noto Sans JP",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .err{color:light-dark(#c72e0f,#f48771)}
 footer{grid-column:1/-1;background:var(--blue);color:#fff;font-size:13px;display:flex;gap:18px;padding:2px 14px;white-space:nowrap}
@@ -71,19 +73,19 @@ main.split{grid-template:minmax(0,2fr) minmax(0,3fr) 88px / minmax(0,1fr)}main{g
 </head>
 <body>
 <div id="app">
-<header><h1>cat.js - カタカタ猫</h1><button id="again" hidden>最初から</button><button id="run">▷ 実行<kbd>Alt+D</kbd></button></header>
+<header><h1 id="ttl"></h1><button id="next">次のネタ</button><button id="run">▷ 実行<kbd>Alt+D</kbd></button></header>
 <div class="act" aria-hidden="true">
 <svg viewBox="0 0 24 24"><path d="M8 3h8l4 4v10H8zM8 7H4v14h12v-4"/></svg>
 <svg viewBox="0 0 24 24"><circle cx="14" cy="10" r="6"/><path d="M10 14l-6 6"/></svg>
 <svg viewBox="0 0 24 24"><circle cx="7" cy="5" r="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 7v10M17 11c0 4-10 2-10 6"/></svg>
 </div>
-<aside aria-hidden="true"><p>エクスプローラー</p><div class="on"><i>JS</i>cat.js</div><div><i>JS</i>canvas.js</div></aside>
+<aside><p>エクスプローラー</p><nav id="files" aria-label="ネタを選ぶ"></nav></aside>
 <main id="main">
-<section class="pane"><div class="tabs"><span><i>JS</i>cat.js</span></div>
+<section class="pane"><div class="tabs"><span><i>JS</i><b id="tab"></b></span></div>
 <div id="ed" tabindex="0" role="application" aria-label="エディタ。適当にキーを打つとコードが書かれます"><div id="code"></div><div id="sug" hidden></div></div>
 <div id="hint" role="status"></div></section>
 <section class="pane" id="out" hidden><div class="tabs"><span>実行結果</span></div>
-<div id="stage"><canvas id="cv" width="15" height="15" role="img" aria-label="ドット絵の猫"></canvas><p id="say" aria-live="polite" hidden></p></div></section>
+<div id="stage"><canvas id="cv" width="15" height="15" role="img" aria-label="ドット絵の猫"></canvas><pre id="aa" aria-hidden="true" hidden></pre><p id="say" aria-live="polite" hidden></p></div></section>
 <div id="term" role="log" aria-label="ターミナル"></div>
 </main>
 <footer><span id="pct"></span><span id="pos"></span><span>スペース: 2</span><span>UTF-8</span><span>JavaScript</span></footer>
@@ -91,7 +93,138 @@ main.split{grid-template:minmax(0,2fr) minmax(0,3fr) 88px / minmax(0,1fr)}main{g
 <textarea id="kb" tabindex="-1" aria-hidden="true" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
 
 <!-- 画面に打ち出されるコード。Alt+D ではこの文字列がそのまま実行される -->
-<script type="text/plain" id="src">
+<script type="text/plain" class="src" data-name="shake.js" data-bg="#0f5a3c" data-fg="#ffd9c7">
+// クリスマスに再燃する怪人サモーンのネタ
+const { print, say } = require("./screen");
+
+const aa = String.raw`
+          o
+         / \
+        /   \
+     __/_____\__
+   .'           '-.         /|
+  /   .--.  ) ) ) )'-.     / |
+ |   ( () )  ) ) ) )  '-._/  |
+<     '--'  ) ) ) ) )     _  |
+ |_____/   ) ) ) )  .-'  \  |
+  \         ) ) ).-'       \ |
+   '-.________.-'           \|
+
+ -----[ KIRIMI  SALE  50% ]-----
+`;
+
+aa.split("\n").forEach((line) => print(line));
+say("クリスマスにはシャケを食え");
+</script>
+<script type="text/plain" class="src" data-name="dam.js" data-bg="#0d3f73" data-fg="#d9f1ff">
+// もこうの配信から（2026年11月）
+const { print, say } = require("./screen");
+
+const aa = String.raw`
+~~~~ ~~~ ~~~~~ ~~ ~~~~ ~~~ ~~~~
+~~ ~~~~ ~~ ~~~ ~~~~ ~~ ~~~~ ~~~
+=======\               /=======
+|__|__|_\~~~~~~~~~~~~~/_|__|__|
+|_|__|__|) | || | || (|__|__|_|
+|__|__|_/  | || | ||  \_|__|__|
+|_|__|_/  /  || | ||\  \_|__|_|
+|__|__/  /  / | | | \ \  \_|__|
+~~~~~~ ~~ ~~~ ~~~ ~~~ ~~ ~~~~~~
+ ~~~  \o/  ~~~~~  ~~  \o/  ~~~
+~~~~~~ ~~~~~ ~~~ ~~~~~~ ~~~~~~~
+`;
+
+aa.split("\n").forEach((line) => print(line));
+say("もうダムは決壊してんだよ");
+</script>
+<script type="text/plain" class="src" data-name="ikebukuro.js" data-bg="#8ccf3c" data-fg="#17300a">
+// 秋葉原で降りると決めつける会話ネタ
+const { print, say } = require("./screen");
+
+const aa = String.raw`
+ ________________________________
+/  NEXT >> IKEBUKURO (+10 sta.)  \
+|--------------------------------|
+|  .------.  .---.---.  .------. |
+|  | ^o^  |  |   |   |  | -_-; | |
+|  | /|\  |  |   |   |  | /|\  | |
+|  '------'  |  [|]  |  '------' |
+|            |   |   |           |
+|============|===|===|===========|
+'--(o)-(o)---'---'---'--(o)-(o)--'
+==================================
+`;
+
+aa.split("\n").forEach((line) => print(line));
+say("降りるのは10駅先の池袋ですよね");
+</script>
+<script type="text/plain" class="src" data-name="odoriko.js" data-bg="#4a1f5c" data-fg="#ffe08a">
+// サカナクションの曲 × 船首で踊る少年
+const { print, say } = require("./screen");
+
+const aa = String.raw`
+    *        .        *       .
+         .      .---.
+   .           ( #-# )     *
+          __    '-.-'
+            \_____|_____
+                  |     \__
+     *            |          .
+                 / \
+ __             /   \            __
+ \ '-._________/_____\________.-' /
+  \  <>  <>  <>  <>  <>  <>  <>  /
+   '-.________________________.-'
+~~~~ ~~~~~ ~~ ~~~~~~ ~~~ ~~~~~ ~~~~
+`;
+
+aa.split("\n").forEach((line) => print(line));
+say("夜の踊り子");
+</script>
+<script type="text/plain" class="src" data-name="dopagaki.js" data-bg="#e8265c" data-fg="#fff3f6">
+// ドーパミン中毒のガキ、略してドパガキ
+const { print, say } = require("./screen");
+
+const aa = String.raw`
+        .---------------.
+        |     [===]     |
+        |---------------|
+  \ | / |   \(^o^)/  <3 | \ | /
+ -- * --|     | |   999K|-- * --
+  / | \ |    _/ \_      | / | \
+        |---------------|
+        | NEXT NEXT NEXT|
+        |      /\       |
+        |     /||\      |
+        |      ||       |
+        '------( )------'
+`;
+
+aa.split("\n").forEach((line) => print(line));
+say("3秒も待てない");
+</script>
+<script type="text/plain" class="src" data-name="spiki.js" data-bg="#f3b23c" data-fg="#3a1d4d">
+// トリッカルのスピッキー発、半角カナの生き物
+const { print, say } = require("./screen");
+
+const aa = String.raw`
+      .-"""""""-.
+    .'           '.
+   /   \       /   \
+  |    (T)   (T)    |
+  |     ;  _  ;     |       _|_
+  |     ; (O) ;     |     .'   '.
+ /|                 |\___| ^   ^ |
+/ |                 |    |  vVv  |
+  |                 |     '.___.'
+  |  .-.  .-.  .-.  |
+   \/   \/   \/   \/
+`;
+
+aa.split("\n").forEach((line) => print(line));
+say("ﾁｮﾜﾖｰ");
+</script>
+<script type="text/plain" class="src" data-name="cat.js" data-bg="" data-fg="">
 // ねこを出すだけのプログラム
 const { dot, say } = require("./canvas");
 
@@ -139,8 +272,9 @@ say(memes[Math.floor(Math.random() * memes.length)]);
 </script>
 <script>
 {
-const $=id=>document.getElementById(id),SRC=$('src').textContent.trim();
-const WORDS=['const','console','color','require','neko','memes','trim','split','forEach','row','dot','say','Math','floor','random','length'];
+const $=id=>document.getElementById(id),FILES=[...document.querySelectorAll('.src')].map(s=>({...s.dataset,code:s.textContent.trim()}));
+let file=0,SRC=FILES[0].code;
+const WORDS=['const','console','color','require','neko','memes','trim','split','forEach','row','dot','say','String','print','line','Math','floor','random','length'];
 const TOK=/(\/\/.*)|("[^"\n]*"?|`[^`]*`?)|\b(const)\b|(=>)|([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*)|(\d+)/g,CLS=['com','str','kw','kw','fn','var','num'];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const touch=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -163,7 +297,6 @@ function draw(){
   $('pos').textContent=`行 ${n}、列 ${s.length-s.lastIndexOf('\n')}`;
   $('pct').textContent=done()?'書き終わり':`${Math.floor(pos/SRC.length*100)}% 書けた`;
   $('run').classList.toggle('ready',done());
-  $('again').hidden=!pos;
   $('hint').hidden=pos>0&&!done();
   $('hint').textContent=done()?(touch?'完成。右上の「実行」を押す':'完成。Alt+D で実行'):(touch?'画面を適当に叩く':'キーボードを適当に叩く');
   const ed=$('ed'),e=ed.getBoundingClientRect(),c=$('caret').getBoundingClientRect();
@@ -187,28 +320,45 @@ function log(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.c
 
 function run(){
   clearInterval(timer);
-  const id=++runId,dots=[];let word='';
-  log('$ node cat.js');
-  const canvas={dot:(x,y,c)=>{if(c)dots.push([x,y,c])},say:t=>{word=t}};
+  const id=++runId,dots=[],lines=[];let word='';
+  log('$ node '+FILES[file].name);
+  const canvas={dot:(x,y,c)=>{if(c)dots.push([x,y,c])},print:l=>{lines.push(l)},say:t=>{word=t}};
   try{new Function('require',SRC.slice(0,pos))(()=>canvas)}
   catch(e){log(`${e.name}: ${e.message}`,'err');if(!done())log('まだ書きかけです');return}
-  if(!dots.length||!word){log('（まだ何も起きない）');return}
+  const f=FILES[file],art=lines.join('\n').replace(/^\n+|\s+$/g,'');
+  if(!(dots.length||art)||!word){log('（まだ何も起きない）');return}
   $('main').classList.add('split');$('out').hidden=false;$('say').hidden=true;$('kb').blur();
+  $('stage').style.background=f.bg;$('stage').style.color=f.fg;
+  $('cv').hidden=!!art;$('aa').hidden=!art;$('aa').textContent='';
   const g=$('cv').getContext('2d');g.clearRect(0,0,15,15);
+  const rows=art.split('\n'),total=art?rows.length:dots.length;
   let i=0;
   const end=()=>{$('say').textContent=word;$('say').hidden=false;log(word);log('終わり');$('hint').hidden=true};
-  const put=()=>{const[x,y,c]=dots[i++];g.fillStyle=c;g.fillRect(x,y,1,1)};
-  draw();$('hint').hidden=true;
-  if(still){while(i<dots.length)put();end();return}
+  const put=()=>{
+    if(art){i++;$('aa').textContent=rows.map((l,n)=>n<i?l:' ').join('\n');return}
+    const[x,y,c]=dots[i++];g.fillStyle=c;g.fillRect(x,y,1,1)};
+  draw();$('hint').hidden=true;size(rows,word);
+  if(still){while(i<total)put();end();return}
   timer=setInterval(()=>{
-    for(let k=0;k<3&&i<dots.length;k++)put();
-    if(i>=dots.length){clearInterval(timer);setTimeout(()=>{if(id===runId)end()},350)}
-  },16);
+    for(let k=0;k<(art?1:3)&&i<total;k++)put();
+    if(i>=total){clearInterval(timer);setTimeout(()=>{if(id===runId)end()},350)}
+  },art?70:16);
 }
-function reset(){
-  clearInterval(timer);runId++;pos=0;
+// アスキーアートを枠いっぱいに収める（等幅の1文字は約0.6em）
+let shown=null,said='';
+function size(rows=shown,word=said){
+  said=word;if(!(shown=rows))return;
+  const s=$('stage'),cols=Math.max(...rows.map(l=>l.length)),big=Math.min(44,s.clientHeight*.1,(s.clientWidth-84)/word.length);
+  $('say').style.fontSize=big+'px';
+  $('aa').style.fontSize=Math.min((s.clientWidth-32)/(cols*.605),(s.clientHeight-74-big*1.25)/(rows.length*1.2),26)+'px';
+}
+function open(n){
+  clearInterval(timer);runId++;pos=0;shown=null;
+  file=n;SRC=FILES[n].code;
   $('main').classList.remove('split');$('out').hidden=true;$('term').textContent='';
-  draw();$('ed').focus();
+  $('tab').textContent=FILES[n].name;$('ttl').textContent=FILES[n].name+' - カタカタ猫';
+  $('files').innerHTML=FILES.map((f,i)=>`<button data-i="${i}"${i===n?' class="on" aria-current="true"':''}><i>JS</i>${f.name}</button>`).join('');
+  draw();$('ed').focus({preventScroll:true});
 }
 
 addEventListener('keydown',e=>{
@@ -224,12 +374,14 @@ addEventListener('keydown',e=>{
 $('kb').addEventListener('input',()=>{if(performance.now()-lastKey>40)type();$('kb').value=''});
 $('ed').addEventListener('click',()=>{if(touch){type();if(!done())$('kb').focus({preventScroll:true})}});
 $('run').onclick=()=>{run();$('run').blur();if(!touch)$('ed').focus()};
-$('again').onclick=reset;
+$('next').onclick=()=>open((file+1)%FILES.length);
+$('files').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
+new ResizeObserver(()=>size()).observe($('stage'));
 // スマホのキーボードで隠れないよう、見えている高さに合わせる
 const fit=()=>{if(touch&&visualViewport){$('app').style.height=visualViewport.height+'px';scrollTo(0,0);draw()}};
 window.visualViewport?.addEventListener('resize',fit);
 document.fonts?.ready.then(draw);
-draw();$('ed').focus({preventScroll:true});
+open(0);
 }
 </script>
 </body>
