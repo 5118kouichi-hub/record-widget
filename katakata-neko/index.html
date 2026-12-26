@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>カタカタ猫</title>
-<meta name="claude:search" content="適当にキーを叩くだけで、コードエディタ風の画面にきれいなJavaScriptが書き上がっていく遊び。書き終えて Alt+D を押すと実行され、2026年に流行ったネットミームのアスキーアートかドット絵の猫が、ひとことと一緒に出て終わる。Hacker Typer 風のジョークサイト。VS Code風の見た目で、スマホではタップでも打てる。">
+<meta name="claude:search" content="適当にキーを叩くだけで、コードエディタ風の画面にきれいなJavaScriptが書き上がっていく遊び。書き終えて Alt+D を押すと実行され、2026年に流行ったネットミームの細かい色付きアスキーアートかドット絵の猫が、ひとことと一緒に出て終わる。Hacker Typer 風のジョークサイト。VS Code風の見た目で、スマホではタップでも打てる。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono&display=swap">
 <style>
 :root{color-scheme:light dark;
@@ -36,7 +36,7 @@ aside button{display:block;width:100%;height:32px;text-align:left;padding:0 16px
 aside button:hover,aside .on{background:var(--sel)}
 i{font-style:normal;color:light-dark(#8a6d00,#e8d44d);font:bold 13px monospace;margin-right:7px}
 main{display:grid;grid-template:minmax(0,1fr) 148px / minmax(0,1fr)}
-main.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+main.split{grid-template:minmax(0,1fr) 88px / minmax(0,2fr) minmax(0,3fr)}
 .pane{display:flex;flex-direction:column;position:relative}
 .tabs{background:var(--side);height:36px;flex:none;display:flex;border-bottom:1px solid var(--line)}
 .tabs span{background:var(--bg);border-top:2px solid var(--blue);border-right:1px solid var(--line);padding:5px 16px;font-size:13px;white-space:nowrap}
@@ -56,7 +56,7 @@ main.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #out .tabs{color:var(--ink)}
 #stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;background:linear-gradient(#9ddcec 72%,#f7d774 72%);overflow:hidden}
 #tab{font-weight:400}
-#aa{margin:0;font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-variant-ligatures:none;line-height:1.2;white-space:pre}
+#aa{margin:0;font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-variant-ligatures:none;line-height:1;white-space:pre}
 #cv{height:60%;aspect-ratio:1;max-width:90%;object-fit:contain;image-rendering:pixelated}
 #say{margin:0;font:clamp(24px,3.4vw,46px)/1.25 DotGothic16,monospace;text-align:center;white-space:nowrap;flex:none;background:#fff;color:#33262a;padding:8px 20px;border:4px solid #33262a}
 #term{grid-column:1/-1;border-top:1px solid var(--line);overflow:auto;padding:8px 16px;font:13px/20px "JetBrains Mono","Noto Sans JP",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -65,7 +65,7 @@ footer{grid-column:1/-1;background:var(--blue);color:#fff;font-size:13px;display
 footer span:first-child{flex:1}
 #kb{position:fixed;left:0;top:50%;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;resize:none}
 @media(max-width:900px){aside{display:none}#app{grid-template-columns:48px 0 minmax(0,1fr)}
-main.split{grid-template:minmax(0,2fr) minmax(0,3fr) 88px / minmax(0,1fr)}main{grid-template-rows:minmax(0,1fr) 88px}#out{border:0}}
+main.split{grid-template:minmax(0,1fr) minmax(0,5fr) 76px / minmax(0,1fr)}main{grid-template-rows:minmax(0,1fr) 88px}#out{border:0}}
 @media(max-width:600px){.act,footer span:nth-child(n+3){display:none}#app{grid-template-columns:0 0 minmax(0,1fr)}main{grid-column:1/-1}#code{font-size:13px}#code div::before{width:36px;padding-right:12px}header{padding-left:12px}header button{padding:0 10px}}
 @media(pointer:coarse){kbd{display:none}}
 @media(prefers-reduced-motion:reduce){#caret{animation:none}}
@@ -93,142 +93,206 @@ main.split{grid-template:minmax(0,2fr) minmax(0,3fr) 88px / minmax(0,1fr)}main{g
 <textarea id="kb" tabindex="-1" aria-hidden="true" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
 
 <!-- 画面に打ち出されるコード。Alt+D ではこの文字列がそのまま実行される -->
-<script type="text/plain" class="src" data-name="shake.js" data-bg="#0f5a3c" data-fg="#ffd9c7">
-// クリスマスに再燃する怪人サモーンのネタ
-const { print, say } = require("./screen");
-
-const aa = String.raw`
-          o
-         / \
-        /   \
-     __/_____\__
-   .'           '-.         /|
-  /   .--.  ) ) ) )'-.     / |
- |   ( () )  ) ) ) )  '-._/  |
-<     '--'  ) ) ) ) )     _  |
- |_____/   ) ) ) )  .-'  \  |
-  \         ) ) ).-'       \ |
-   '-.________.-'           \|
-
- -----[ KIRIMI  SALE  50% ]-----
-`;
-
-aa.split("\n").forEach((line) => print(line));
-say("クリスマスにはシャケを食え");
-</script>
-<script type="text/plain" class="src" data-name="dam.js" data-bg="#0d3f73" data-fg="#d9f1ff">
+<script type="image/svg+xml" class="pic" data-name="dam"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 240 180"><rect width="240" height="180" fill="#04101c"/><path d="M0 78 40 30 66 58 100 18 138 60 176 24 240 80V110H0Z" fill="#3d6b57"/><path d="M100 18 86 34 98 32 106 40 116 34Z M176 24 163 39 175 36 184 44 191 36Z M40 30 30 42 40 40 49 42Z" fill="#e8f4f8"/><rect y="56" width="240" height="10" fill="#dedbd0"/><rect x="-19.2" y="66.8" width="18.4" height="9.4" fill="#98958c"/><rect x="0.8" y="66.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="20.8" y="66.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="40.8" y="66.8" width="18.4" height="9.4" fill="#98958c"/><rect x="60.8" y="66.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="80.8" y="66.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="100.8" y="66.8" width="18.4" height="9.4" fill="#98958c"/><rect x="120.8" y="66.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="140.8" y="66.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="160.8" y="66.8" width="18.4" height="9.4" fill="#98958c"/><rect x="180.8" y="66.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="200.8" y="66.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="220.8" y="66.8" width="18.4" height="9.4" fill="#98958c"/><rect x="240.8" y="66.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="260.8" y="66.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="-9.2" y="77.8" width="18.4" height="9.4" fill="#98958c"/><rect x="10.8" y="77.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="30.8" y="77.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="50.8" y="77.8" width="18.4" height="9.4" fill="#98958c"/><rect x="70.8" y="77.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="90.8" y="77.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="110.8" y="77.8" width="18.4" height="9.4" fill="#98958c"/><rect x="130.8" y="77.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="150.8" y="77.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="170.8" y="77.8" width="18.4" height="9.4" fill="#98958c"/><rect x="190.8" y="77.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="210.8" y="77.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="230.8" y="77.8" width="18.4" height="9.4" fill="#98958c"/><rect x="250.8" y="77.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="270.8" y="77.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="-19.2" y="88.8" width="18.4" height="9.4" fill="#98958c"/><rect x="0.8" y="88.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="20.8" y="88.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="40.8" y="88.8" width="18.4" height="9.4" fill="#98958c"/><rect x="60.8" y="88.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="80.8" y="88.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="100.8" y="88.8" width="18.4" height="9.4" fill="#98958c"/><rect x="120.8" y="88.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="140.8" y="88.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="160.8" y="88.8" width="18.4" height="9.4" fill="#98958c"/><rect x="180.8" y="88.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="200.8" y="88.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="220.8" y="88.8" width="18.4" height="9.4" fill="#98958c"/><rect x="240.8" y="88.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="260.8" y="88.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="-9.2" y="99.8" width="18.4" height="9.4" fill="#98958c"/><rect x="10.8" y="99.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="30.8" y="99.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="50.8" y="99.8" width="18.4" height="9.4" fill="#98958c"/><rect x="70.8" y="99.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="90.8" y="99.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="110.8" y="99.8" width="18.4" height="9.4" fill="#98958c"/><rect x="130.8" y="99.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="150.8" y="99.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="170.8" y="99.8" width="18.4" height="9.4" fill="#98958c"/><rect x="190.8" y="99.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="210.8" y="99.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="230.8" y="99.8" width="18.4" height="9.4" fill="#98958c"/><rect x="250.8" y="99.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="270.8" y="99.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="-19.2" y="110.8" width="18.4" height="9.4" fill="#98958c"/><rect x="0.8" y="110.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="20.8" y="110.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="40.8" y="110.8" width="18.4" height="9.4" fill="#98958c"/><rect x="60.8" y="110.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="80.8" y="110.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="100.8" y="110.8" width="18.4" height="9.4" fill="#98958c"/><rect x="120.8" y="110.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="140.8" y="110.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="160.8" y="110.8" width="18.4" height="9.4" fill="#98958c"/><rect x="180.8" y="110.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="200.8" y="110.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="220.8" y="110.8" width="18.4" height="9.4" fill="#98958c"/><rect x="240.8" y="110.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="260.8" y="110.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="-9.2" y="121.8" width="18.4" height="9.4" fill="#98958c"/><rect x="10.8" y="121.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="30.8" y="121.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="50.8" y="121.8" width="18.4" height="9.4" fill="#98958c"/><rect x="70.8" y="121.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="90.8" y="121.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="110.8" y="121.8" width="18.4" height="9.4" fill="#98958c"/><rect x="130.8" y="121.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="150.8" y="121.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="170.8" y="121.8" width="18.4" height="9.4" fill="#98958c"/><rect x="190.8" y="121.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="210.8" y="121.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="230.8" y="121.8" width="18.4" height="9.4" fill="#98958c"/><rect x="250.8" y="121.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="270.8" y="121.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="-19.2" y="132.8" width="18.4" height="9.4" fill="#98958c"/><rect x="0.8" y="132.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="20.8" y="132.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="40.8" y="132.8" width="18.4" height="9.4" fill="#98958c"/><rect x="60.8" y="132.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="80.8" y="132.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="100.8" y="132.8" width="18.4" height="9.4" fill="#98958c"/><rect x="120.8" y="132.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="140.8" y="132.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="160.8" y="132.8" width="18.4" height="9.4" fill="#98958c"/><rect x="180.8" y="132.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="200.8" y="132.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="220.8" y="132.8" width="18.4" height="9.4" fill="#98958c"/><rect x="240.8" y="132.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="260.8" y="132.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="-9.2" y="143.8" width="18.4" height="9.4" fill="#98958c"/><rect x="10.8" y="143.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="30.8" y="143.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="50.8" y="143.8" width="18.4" height="9.4" fill="#98958c"/><rect x="70.8" y="143.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="90.8" y="143.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="110.8" y="143.8" width="18.4" height="9.4" fill="#98958c"/><rect x="130.8" y="143.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="150.8" y="143.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="170.8" y="143.8" width="18.4" height="9.4" fill="#98958c"/><rect x="190.8" y="143.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="210.8" y="143.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="230.8" y="143.8" width="18.4" height="9.4" fill="#98958c"/><rect x="250.8" y="143.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="270.8" y="143.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="-19.2" y="154.8" width="18.4" height="9.4" fill="#98958c"/><rect x="0.8" y="154.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="20.8" y="154.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="40.8" y="154.8" width="18.4" height="9.4" fill="#98958c"/><rect x="60.8" y="154.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="80.8" y="154.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="100.8" y="154.8" width="18.4" height="9.4" fill="#98958c"/><rect x="120.8" y="154.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="140.8" y="154.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="160.8" y="154.8" width="18.4" height="9.4" fill="#98958c"/><rect x="180.8" y="154.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="200.8" y="154.8" width="18.4" height="9.4" fill="#bdbab0"/><rect x="220.8" y="154.8" width="18.4" height="9.4" fill="#98958c"/><rect x="240.8" y="154.8" width="18.4" height="9.4" fill="#a9a69c"/><rect x="260.8" y="154.8" width="18.4" height="9.4" fill="#bdbab0"/>
+<rect x="22" y="38" width="22" height="28" fill="#d8d5ca"/><rect x="28" y="45" width="10" height="9" fill="#111"/><path d="M18 38h30l-6-8H24Z" fill="#c8502c"/>
+<rect x="196" y="38" width="22" height="28" fill="#d8d5ca"/><rect x="202" y="45" width="10" height="9" fill="#111"/><path d="M192 38h30l-6-8H198Z" fill="#c8502c"/>
+<path d="M76 54 82 74 72 84 78 100 60 118 54 165H186L180 116 164 102 170 86 160 76 166 54Z" fill="#04101c"/>
+<path d="M82 60 87 76 78 86 84 102 66 120 60 165H180L174 118 158 104 163 88 154 78 160 60Q120 70 82 60Z" fill="#49b4ee"/><path d="M88 66 C88 100 72 120 64 158" stroke="#eaffff" stroke-width="4" fill="none"/><path d="M97 66 C97 100 86 120 80 158" stroke="#2a86c8" stroke-width="4" fill="none"/><path d="M105 66 C105 100 98 120 94 158" stroke="#eaffff" stroke-width="3" fill="none"/><path d="M113 66 C113 100 110 120 108 158" stroke="#2a86c8" stroke-width="5" fill="none"/><path d="M121 66 C121 100 122 120 122 158" stroke="#fff" stroke-width="5" fill="none"/><path d="M130 66 C130 100 135 120 138 158" stroke="#2a86c8" stroke-width="4" fill="none"/><path d="M138 66 C138 100 147 120 152 158" stroke="#eaffff" stroke-width="4" fill="none"/><path d="M146 66 C146 100 159 120 166 158" stroke="#2a86c8" stroke-width="4" fill="none"/><path d="M153 66 C153 100 170 120 178 158" stroke="#fff" stroke-width="4" fill="none"/>
+<path d="M72 84 52 78 44 88 M60 118 40 112 30 122 M170 86 190 80 198 90 M180 116 200 110 212 122" stroke="#04101c" stroke-width="3" fill="none"/>
+<path d="M0 152Q30 140 60 152T120 152T180 152T240 150V180H0Z" fill="#2f95d8"/><circle cx="122" cy="133" r="2.0" fill="#fff"/><circle cx="142" cy="124" r="2.9" fill="#fff"/><circle cx="195" cy="143" r="2.3" fill="#fff"/><circle cx="78" cy="137" r="2.5" fill="#fff"/><circle cx="131" cy="128" r="4.7" fill="#fff"/><circle cx="140" cy="145" r="4.3" fill="#fff"/><circle cx="130" cy="131" r="3.7" fill="#fff"/><circle cx="90" cy="142" r="4.5" fill="#fff"/><circle cx="135" cy="139" r="3.9" fill="#fff"/><circle cx="106" cy="136" r="2.1" fill="#fff"/><circle cx="100" cy="148" r="4.5" fill="#fff"/><circle cx="123" cy="137" r="2.6" fill="#fff"/><circle cx="173" cy="147" r="4.5" fill="#fff"/><circle cx="86" cy="136" r="2.9" fill="#fff"/><circle cx="79" cy="127" r="2.6" fill="#fff"/><circle cx="90" cy="145" r="1.7" fill="#fff"/><circle cx="185" cy="130" r="3.4" fill="#fff"/><circle cx="139" cy="135" r="2.7" fill="#fff"/><circle cx="152" cy="134" r="2.2" fill="#fff"/><circle cx="119" cy="140" r="2.5" fill="#fff"/><circle cx="71" cy="131" r="3.5" fill="#fff"/><circle cx="183" cy="147" r="1.9" fill="#fff"/><circle cx="152" cy="143" r="3.7" fill="#fff"/><circle cx="133" cy="129" r="2.7" fill="#fff"/><circle cx="143" cy="123" r="3.9" fill="#fff"/><circle cx="168" cy="147" r="4.8" fill="#fff"/><circle cx="108" cy="123" r="2.5" fill="#fff"/><circle cx="-1" cy="149" r="4.2" fill="#fff"/><circle cx="23" cy="139" r="4.4" fill="#fff"/><circle cx="181" cy="130" r="2.2" fill="#fff"/><circle cx="96" cy="133" r="4.9" fill="#fff"/><circle cx="129" cy="131" r="1.5" fill="#fff"/><circle cx="148" cy="144" r="2.8" fill="#fff"/><circle cx="128" cy="130" r="1.8" fill="#fff"/><circle cx="170" cy="128" r="1.7" fill="#fff"/><circle cx="114" cy="124" r="2.1" fill="#fff"/><circle cx="108" cy="123" r="3.2" fill="#fff"/><circle cx="96" cy="129" r="5.0" fill="#fff"/><circle cx="162" cy="144" r="2.9" fill="#fff"/><circle cx="161" cy="150" r="3.2" fill="#fff"/><circle cx="123" cy="123" r="3.0" fill="#fff"/><circle cx="169" cy="129" r="4.6" fill="#fff"/><circle cx="147" cy="123" r="2.4" fill="#fff"/><circle cx="71" cy="129" r="2.2" fill="#fff"/><circle cx="131" cy="126" r="1.7" fill="#fff"/><circle cx="216" cy="148" r="3.5" fill="#fff"/>
+<path d="M0 164Q15 157 30 164T60 164T90 164T120 164T150 164T180 164T210 164T240 164M0 174Q15 167 30 174T60 174T90 174T120 174T150 174T180 174T210 174T240 174" stroke="#04203a" stroke-width="3" fill="none"/></svg></script>
+<script type="image/svg+xml" class="pic" data-name="train"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 240 180"><rect width="240" height="180" fill="#070b08"/>
+<path d="M88 180 104 150H136L152 180Z" fill="#4a4038"/><path d="M70 180 96 150M170 180 144 150" stroke="#c9ced2" stroke-width="4"/>
+<path d="M48 158V34Q48 10 74 8H166Q192 10 192 34V158Z" fill="#dfe5e8"/>
+<path d="M56 100V38Q56 17 76 16H164Q184 17 184 38V100Z" fill="#0a0f0c"/>
+<rect x="70" y="20" width="100" height="42" rx="3" fill="#143a08"/><rect x="72" y="22" width="96" height="38" rx="2" fill="#020402"/>
+<text x="120" y="55" font-size="38" font-weight="700" text-anchor="middle" fill="#ffb52e" font-family="Noto Sans CJK JP,Noto Sans JP,Hiragino Sans,Yu Gothic,Meiryo,sans-serif">池袋</text>
+<path d="M62 68H178V96H62Z" fill="#20424c"/><path d="M66 94 88 70H102L78 94ZM118 94 142 70H150L126 94Z" fill="#8fd3e6"/>
+<circle cx="152" cy="78" r="6" fill="#ffd9b8"/><path d="M147 76Q152 68 158 76Z" fill="#334"/><path d="M142 96Q142 85 152 85T163 96Z" fill="#5a7cc4"/>
+<rect x="48" y="104" width="144" height="18" fill="#86d012"/><path d="M48 124H192" stroke="#070b08" stroke-width="2"/>
+<circle cx="68" cy="136" r="9" fill="#070b08"/><circle cx="68" cy="136" r="7" fill="#fffbe0"/><circle cx="172" cy="136" r="9" fill="#070b08"/><circle cx="172" cy="136" r="7" fill="#fffbe0"/>
+<rect x="84" y="132" width="9" height="8" fill="#e22"/><rect x="147" y="132" width="9" height="8" fill="#e22"/>
+<rect x="104" y="130" width="32" height="14" fill="#59636a"/><rect x="112" y="134" width="16" height="10" fill="#070b08"/>
+<path d="M52 148H188V160H52Z" fill="#59636a"/>
+<path d="M0 124H40V180H0ZM200 124H240V180H200Z" fill="#6a6f70"/><path d="M34 124H40V180H34ZM200 124H206V180H200Z" fill="#ffd42a"/></svg></script>
+<script type="image/svg+xml" class="pic" data-name="dancer"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 240 180"><defs><radialGradient id="m"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffc94a"/></radialGradient></defs>
+<rect width="240" height="180" fill="#0a0618"/><circle cx="148" cy="54" r="1.7" fill="#fff"/><circle cx="170" cy="94" r="1.7" fill="#fff"/><circle cx="13" cy="66" r="1.3" fill="#fff"/><circle cx="26" cy="58" r="0.9" fill="#fff"/><circle cx="226" cy="76" r="0.9" fill="#fff"/><circle cx="89" cy="40" r="1.7" fill="#fff"/><circle cx="123" cy="85" r="1.3" fill="#fff"/><circle cx="211" cy="56" r="1.7" fill="#fff"/><circle cx="58" cy="86" r="1.7" fill="#fff"/><circle cx="208" cy="37" r="1.3" fill="#fff"/><circle cx="103" cy="66" r="0.9" fill="#fff"/><circle cx="222" cy="38" r="1.7" fill="#fff"/><circle cx="174" cy="27" r="0.9" fill="#fff"/><circle cx="104" cy="82" r="0.9" fill="#fff"/><circle cx="199" cy="37" r="1.7" fill="#fff"/><circle cx="222" cy="10" r="0.9" fill="#fff"/><circle cx="179" cy="84" r="1.3" fill="#fff"/><circle cx="148" cy="63" r="1.7" fill="#fff"/><circle cx="106" cy="52" r="0.9" fill="#fff"/><circle cx="207" cy="3" r="0.9" fill="#fff"/><circle cx="43" cy="4" r="1.7" fill="#fff"/><circle cx="227" cy="35" r="0.9" fill="#fff"/><circle cx="104" cy="51" r="0.9" fill="#fff"/><circle cx="143" cy="9" r="0.9" fill="#fff"/><circle cx="44" cy="88" r="1.7" fill="#fff"/><circle cx="87" cy="74" r="1.3" fill="#fff"/><circle cx="137" cy="59" r="0.9" fill="#fff"/><circle cx="23" cy="7" r="1.7" fill="#fff"/><circle cx="155" cy="17" r="1.3" fill="#fff"/><circle cx="146" cy="35" r="1.7" fill="#fff"/><circle cx="201" cy="20" r="0.9" fill="#fff"/><circle cx="95" cy="13" r="1.7" fill="#fff"/><circle cx="234" cy="4" r="1.3" fill="#fff"/><circle cx="217" cy="47" r="0.9" fill="#fff"/><circle cx="158" cy="72" r="66" fill="url(#m)"/>
+<g stroke="#0a0618" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M150 62 122 66 102 46M166 62 190 74 208 56" stroke-width="11"/><path d="M154 92 142 116 146 138M163 92 176 114 170 136" stroke-width="13"/></g>
+<path d="M144 57Q158 51 173 57L170 98H148Z" fill="#0a0618"/><circle cx="101" cy="44" r="6" fill="#0a0618"/><circle cx="209" cy="54" r="6" fill="#0a0618"/>
+<ellipse cx="158" cy="38" rx="15" ry="17" fill="#0a0618"/><path d="M140 30Q158 6 176 30L172 34H144Z" fill="#0a0618"/>
+<path d="M145 35H157V42Q151 46 146 41ZM160 35H172L171 41Q165 46 160 42Z" fill="#7fe8ff"/><path d="M152 48Q158 52 165 48" stroke="#ffe08a" stroke-width="2.4" fill="none"/>
+<path d="M148 74H170" stroke="#e8364f" stroke-width="5"/>
+<circle cx="22" cy="119" r="7" fill="#ffcf9e"/><path d="M14 118Q22 104 30 118Z" fill="#e8364f"/><path d="M12 144Q13 127 22 127T32 144Z" fill="#e8364f"/><path d="M25 130 42 168" stroke="#f2c14e" stroke-width="3.4"/><circle cx="48" cy="118" r="7" fill="#ffcf9e"/><path d="M40 117Q48 103 56 117Z" fill="#e8364f"/><path d="M38 144Q39 127 48 127T58 144Z" fill="#e8364f"/><path d="M51 130 68 168" stroke="#f2c14e" stroke-width="3.4"/><circle cx="74" cy="117" r="7" fill="#ffcf9e"/><path d="M66 116Q74 102 82 116Z" fill="#e8364f"/><path d="M64 144Q65 127 74 127T84 144Z" fill="#e8364f"/><path d="M77 130 94 168" stroke="#f2c14e" stroke-width="3.4"/>
+<path d="M0 134 130 140 190 134 236 108 226 142Q216 160 180 162H0Z" fill="#c4462a"/><path d="M0 134 130 140 190 134 236 108 233 119 190 143 130 148 0 143Z" fill="#ffd45e"/>
+<path d="M12 152 20 147 28 152 20 157ZM44 153 52 148 60 153 52 158ZM76 153 84 148 92 153 84 158ZM108 154 116 149 124 154 116 159ZM140 154 148 149 156 154 148 159ZM172 152 180 147 188 152 180 157Z" fill="#fff2c0"/>
+<path d="M0 162H240V180H0Z" fill="#12305e"/><path d="M0 168Q12 162 24 168T48 168T72 168T96 168T120 168T144 168T168 168T192 168T216 168T240 168M0 177Q12 171 24 177T48 177T72 177T96 177T120 177T144 177T168 177T192 177T216 177T240 177" stroke="#6fc4ff" stroke-width="2.6" fill="none"/></svg></script>
+<script type="image/svg+xml" class="pic" data-name="phone"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 240 180"><rect width="240" height="180" fill="#0c0312"/>
+<path d="M120 90 0 10V0H30ZM120 90 90 0H130ZM120 90 200 0H240V20ZM120 90 0 70V110ZM120 90 240 66V108Z" fill="#4a0f4a"/>
+<path d="M42 180Q44 150 80 144H160Q196 150 198 180Z" fill="#2f7be0"/>
+<ellipse cx="54" cy="84" rx="10" ry="14" fill="#e8a27c"/><ellipse cx="186" cy="84" rx="10" ry="14" fill="#e8a27c"/>
+<path d="M58 70Q58 20 120 20T182 70V92Q180 146 120 150Q60 146 58 92Z" fill="#ffd0a8"/>
+<path d="M50 74Q42 8 108 10Q112 2 122 9Q198 6 190 74L178 50 168 62 156 42 142 58 126 40 110 58 96 42 84 62 70 48 62 60Z" fill="#8a5226"/>
+<path d="M64 60Q58 26 98 20M130 18Q172 20 178 48" stroke="#c98a4a" stroke-width="4" fill="none"/>
+<circle cx="90" cy="82" r="21" fill="#0c0312"/><circle cx="90" cy="82" r="18.5" fill="#fff"/><circle cx="150" cy="82" r="21" fill="#0c0312"/><circle cx="150" cy="82" r="18.5" fill="#fff"/>
+<path d="M90.0 82.0 90.2 82.1 90.4 82.3 90.5 82.6 90.5 82.9 90.3 83.3 89.9 83.5 89.4 83.7 88.8 83.7 88.2 83.5 87.6 83.1 87.2 82.4 86.9 81.6 86.9 80.7 87.2 79.8 87.7 78.9 88.6 78.1 89.6 77.6 90.9 77.4 92.2 77.6 93.5 78.2 94.6 79.1 95.4 80.4 95.9 81.9 96.0 83.5 95.6 85.2 94.7 86.8 93.4 88.1 91.7 89.0 89.7 89.5 87.6 89.4 85.6 88.7 83.7 87.4 82.3 85.6 81.3 83.5 81.0 81.1 81.4 78.6 82.4 76.2 84.1 74.2 86.3 72.6 88.9 71.7 91.8 71.6 94.6 72.2 97.3 73.6 99.5 75.7 101.1 78.4 101.9 81.5 101.8 84.8 100.9 88.0 99.0 90.9 96.5 93.2 93.3 94.8 89.7 95.4 86.0 95.1 82.5 93.8 79.4 91.5 77.0 88.4 75.5 84.8 75.1 80.8 75.7 76.7 77.5 72.9" stroke="#e01870" stroke-width="3" fill="none"/><path d="M150.0 82.0 150.2 82.1 150.4 82.3 150.5 82.6 150.5 82.9 150.3 83.3 149.9 83.5 149.4 83.7 148.8 83.7 148.2 83.5 147.6 83.1 147.2 82.4 146.9 81.6 146.9 80.7 147.2 79.8 147.7 78.9 148.6 78.1 149.6 77.6 150.9 77.4 152.2 77.6 153.5 78.2 154.6 79.1 155.4 80.4 155.9 81.9 156.0 83.5 155.6 85.2 154.7 86.8 153.4 88.1 151.7 89.0 149.7 89.5 147.6 89.4 145.6 88.7 143.7 87.4 142.3 85.6 141.3 83.5 141.0 81.1 141.4 78.6 142.4 76.2 144.1 74.2 146.3 72.6 148.9 71.7 151.8 71.6 154.6 72.2 157.3 73.6 159.5 75.7 161.1 78.4 161.9 81.5 161.8 84.8 160.9 88.0 159.0 90.9 156.5 93.2 153.3 94.8 149.7 95.4 146.0 95.1 142.5 93.8 139.4 91.5 137.0 88.4 135.5 84.8 135.1 80.8 135.7 76.7 137.5 72.9" stroke="#e01870" stroke-width="3" fill="none"/>
+<path d="M104 109Q120 105 138 109Q134 122 120 122T104 109Z" fill="#7c1020"/>
+<rect x="80" y="117" width="80" height="63" rx="7" fill="#0c0312"/><rect x="83" y="120" width="74" height="60" rx="5" fill="#f4f6ff"/><rect x="88" y="126" width="64" height="54" fill="#ff2458"/>
+<path d="M108 136 138 153 108 170Z" fill="#fff"/>
+<path d="M66 150Q66 142 78 142H88V150H78ZM64 162Q64 153 76 153H88V161H76ZM66 174Q66 165 76 165H88V173H76ZM174 150Q174 142 162 142H152V150H162ZM176 162Q176 153 164 153H152V161H164ZM174 174Q174 165 164 165H152V173H164Z" fill="#ffd0a8"/>
+<g fill="#ff3d78"><path id="h" d="M26 42C12 30 16 18 26 26C36 18 40 30 26 42Z"/><path d="M214 58C197 44 202 30 214 39C226 30 231 44 214 58Z"/><path d="M22 130C9 119 13 108 22 115C31 108 35 119 22 130Z"/><path d="M220 140C208 130 212 120 220 126C228 120 232 130 220 140Z"/></g></svg></script>
+<script type="image/svg+xml" class="pic" data-name="ghost"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 240 180"><defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a9a4e8"/></linearGradient></defs>
+<rect width="240" height="180" fill="#0b0718"/>
+<path d="M30 160Q18 150 26 128L30 82Q34 14 98 12T166 82L172 134Q178 158 164 168Q152 172 146 156Q138 178 122 170T98 158Q88 178 72 172T52 158Q44 172 30 160Z" fill="url(#g)"/>
+<path d="M36 74Q40 22 98 20T160 74Q140 40 98 40T36 74Z" fill="#4b3f9e"/><path d="M36 76Q50 46 98 46T160 76" stroke="#0b0718" stroke-width="3" fill="none"/>
+<path d="M54 66 82 74M142 66 114 74" stroke="#0b0718" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="68" cy="92" rx="14" ry="16" fill="#0b0718"/><ellipse cx="128" cy="92" rx="14" ry="16" fill="#0b0718"/>
+<circle cx="73" cy="86" r="5.5" fill="#fff"/><circle cx="133" cy="86" r="5.5" fill="#fff"/><circle cx="63" cy="99" r="3" fill="#fff"/><circle cx="123" cy="99" r="3" fill="#fff"/>
+<path d="M54 104Q46 130 52 150H64Q60 130 66 110ZM142 104Q150 130 144 150H132Q136 130 130 110Z" fill="#0b0718"/>
+<path d="M57 108Q50 130 55 147H61Q58 130 63 111ZM139 108Q146 130 141 147H135Q138 130 133 111Z" fill="#35c4ff"/>
+<path d="M80 116Q98 106 116 116Q120 142 98 143T80 116Z" fill="#0b0718"/><path d="M87 131Q98 122 109 131Q106 139 98 139T87 131Z" fill="#ff5c86"/>
+<ellipse cx="42" cy="110" rx="7" ry="5" fill="#ff9ec0"/><ellipse cx="156" cy="110" rx="6" ry="5" fill="#ff9ec0"/>
+<path d="M164 112Q188 104 200 118" stroke="#d9d6ff" stroke-width="11" stroke-linecap="round" fill="none"/>
+<path d="M180 128Q200 88 222 128" stroke="#f2c14e" stroke-width="3.5" fill="none"/>
+<path d="M198 124Q196 116 204 112L209 116 206 126Z" fill="#5fae3a"/>
+<ellipse cx="201" cy="146" rx="31" ry="25" fill="#ff8a1e"/><path d="M188 124Q176 146 188 169M201 122V170M214 124Q226 146 214 169" stroke="#b04e08" stroke-width="2.4" fill="none"/>
+<path d="M181 142 188 131 195 142ZM207 142 214 131 221 142ZM180 149H222Q217 164 201 164T180 149Z" fill="#0b0718"/><path d="M190 149H196V154H190ZM206 149H212V154H206ZM198 164H204V159H198Z" fill="#ff8a1e"/></svg></script>
+<script type="image/svg+xml" class="pic" data-name="salmon"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 240 180"><defs><linearGradient id="b" x2="0" y2="1"><stop offset="0" stop-color="#5d8399"/><stop offset=".42" stop-color="#c4dbe4"/><stop offset=".62" stop-color="#ffb49c"/><stop offset="1" stop-color="#ff7a5c"/></linearGradient></defs>
+<rect width="240" height="180" fill="#04120d"/><circle cx="24" cy="160" r="1.2" fill="#fff"/><circle cx="204" cy="22" r="1.7" fill="#fff"/><circle cx="222" cy="28" r="1.2" fill="#fff"/><circle cx="161" cy="162" r="1.7" fill="#fff"/><circle cx="222" cy="170" r="1.2" fill="#fff"/><circle cx="163" cy="166" r="1.7" fill="#fff"/><circle cx="111" cy="10" r="1.7" fill="#fff"/><circle cx="226" cy="13" r="1.7" fill="#fff"/><circle cx="129" cy="24" r="2.3" fill="#fff"/><circle cx="46" cy="166" r="1.2" fill="#fff"/><circle cx="142" cy="161" r="2.3" fill="#fff"/><circle cx="22" cy="153" r="1.7" fill="#fff"/><circle cx="94" cy="17" r="2.3" fill="#fff"/><circle cx="3" cy="147" r="2.3" fill="#fff"/><circle cx="236" cy="171" r="2.3" fill="#fff"/><circle cx="204" cy="165" r="1.7" fill="#fff"/><circle cx="39" cy="170" r="2.3" fill="#fff"/><circle cx="90" cy="11" r="2.3" fill="#fff"/><circle cx="39" cy="46" r="1.7" fill="#fff"/><circle cx="233" cy="152" r="2.3" fill="#fff"/><circle cx="161" cy="148" r="2.3" fill="#fff"/><circle cx="234" cy="156" r="1.7" fill="#fff"/><circle cx="47" cy="22" r="2.3" fill="#fff"/><circle cx="8" cy="36" r="1.7" fill="#fff"/><circle cx="209" cy="9" r="2.3" fill="#fff"/><circle cx="129" cy="45" r="1.2" fill="#fff"/><circle cx="47" cy="44" r="2.3" fill="#fff"/><circle cx="204" cy="155" r="2.3" fill="#fff"/><circle cx="63" cy="34" r="1.7" fill="#fff"/><circle cx="97" cy="169" r="2.3" fill="#fff"/><circle cx="163" cy="160" r="2.3" fill="#fff"/><circle cx="105" cy="155" r="1.7" fill="#fff"/><circle cx="153" cy="3" r="2.3" fill="#fff"/><circle cx="120" cy="163" r="1.7" fill="#fff"/>
+<path d="M186 96 232 58Q222 96 234 138Z" fill="#ff8a6a"/><path d="M196 96 226 72M198 98H224M196 101 226 126" stroke="#04120d" stroke-width="2.4"/>
+<path d="M104 60 122 38Q140 42 152 66Z" fill="#7fa3b5"/><path d="M116 58 124 44M128 60 134 48" stroke="#04120d" stroke-width="2"/>
+<path d="M112 132 122 152 140 128ZM158 120 172 138 176 112Z" fill="#ff8a6a"/>
+<path d="M8 96Q34 56 92 54T204 96Q160 138 92 138Q40 138 16 112L34 106Z" fill="url(#b)"/><path d="M98.0 75Q106.0 80 98.0 85" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M109.0 75Q117.0 80 109.0 85" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M120.0 75Q128.0 80 120.0 85" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M131.0 75Q139.0 80 131.0 85" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M142.0 75Q150.0 80 142.0 85" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M153.0 75Q161.0 80 153.0 85" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M164.0 75Q172.0 80 164.0 85" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M175.0 75Q183.0 80 175.0 85" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M103.5 85Q111.5 90 103.5 95" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M114.5 85Q122.5 90 114.5 95" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M125.5 85Q133.5 90 125.5 95" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M136.5 85Q144.5 90 136.5 95" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M147.5 85Q155.5 90 147.5 95" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M158.5 85Q166.5 90 158.5 95" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M169.5 85Q177.5 90 169.5 95" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M180.5 85Q188.5 90 180.5 95" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M98.0 95Q106.0 100 98.0 105" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M109.0 95Q117.0 100 109.0 105" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M120.0 95Q128.0 100 120.0 105" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M131.0 95Q139.0 100 131.0 105" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M142.0 95Q150.0 100 142.0 105" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M153.0 95Q161.0 100 153.0 105" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M164.0 95Q172.0 100 164.0 105" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M175.0 95Q183.0 100 175.0 105" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M103.5 105Q111.5 110 103.5 115" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M114.5 105Q122.5 110 114.5 115" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M125.5 105Q133.5 110 125.5 115" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M136.5 105Q144.5 110 136.5 115" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M147.5 105Q155.5 110 147.5 115" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M158.5 105Q166.5 110 158.5 115" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M169.5 105Q177.5 110 169.5 115" stroke="#25384a" stroke-width="1.8" fill="none"/><path d="M180.5 105Q188.5 110 180.5 115" stroke="#25384a" stroke-width="1.8" fill="none"/>
+<path d="M74 62Q92 96 72 132" stroke="#04120d" stroke-width="4" fill="none"/><path d="M12 101 42 105" stroke="#04120d" stroke-width="4"/>
+<path d="M84 104Q106 102 112 118Q96 122 84 112Z" fill="#ff7a5c" stroke="#04120d" stroke-width="2.4"/>
+<circle cx="48" cy="84" r="11" fill="#04120d"/><circle cx="48" cy="84" r="8.5" fill="#fff"/><circle cx="46" cy="85" r="4.5" fill="#04120d"/><path d="M36 70 58 76" stroke="#04120d" stroke-width="4"/>
+<path d="M44 60Q48 20 92 14Q88 30 92 54Z" fill="#e8203a"/><path d="M62 52Q64 32 84 22" stroke="#8c0a1e" stroke-width="3" fill="none"/>
+<path d="M38 66Q36 56 46 56L92 48Q101 49 98 58L46 71Q40 72 38 66Z" fill="#fff"/><circle cx="94" cy="14" r="8" fill="#fff"/></svg></script>
+<script type="text/plain" class="src" data-name="dam.js" data-bg="#04101c">
 // もこうの配信から（2026年11月）
-const { print, say } = require("./screen");
+const { load, pickChar, print, say } = require("./ascii");
 
-const aa = String.raw`
-~~~~ ~~~ ~~~~~ ~~ ~~~~ ~~~ ~~~~
-~~ ~~~~ ~~ ~~~ ~~~~ ~~ ~~~~ ~~~
-=======\               /=======
-|__|__|_\~~~~~~~~~~~~~/_|__|__|
-|_|__|__|) | || | || (|__|__|_|
-|__|__|_/  | || | ||  \_|__|__|
-|_|__|_/  /  || | ||\  \_|__|_|
-|__|__/  /  / | | | \ \  \_|__|
-~~~~~~ ~~ ~~~ ~~~ ~~~ ~~ ~~~~~~
- ~~~  \o/  ~~~~~  ~~  \o/  ~~~
-~~~~~~ ~~~~~ ~~~ ~~~~~~ ~~~~~~~
-`;
+const dam = load("dam");
+const cols = 104;
 
-aa.split("\n").forEach((line) => print(line));
+for (const row of dam.toRows(cols)) {
+  const line = row.map((cell) => ({
+    char: pickChar(cell),
+    color: cell.color,
+  }));
+  print(line);
+}
+
 say("もうダムは決壊してんだよ");
 </script>
-<script type="text/plain" class="src" data-name="ikebukuro.js" data-bg="#8ccf3c" data-fg="#17300a">
+<script type="text/plain" class="src" data-name="ikebukuro.js" data-bg="#070b08">
 // 秋葉原で降りると決めつける会話ネタ
-const { print, say } = require("./screen");
+const { load, pickChar, print, say } = require("./ascii");
 
-const aa = String.raw`
- ________________________________
-/  NEXT >> IKEBUKURO (+10 sta.)  \
-|--------------------------------|
-|  .------.  .---.---.  .------. |
-|  | ^o^  |  |   |   |  | -_-; | |
-|  | /|\  |  |   |   |  | /|\  | |
-|  '------'  |  [|]  |  '------' |
-|            |   |   |           |
-|============|===|===|===========|
-'--(o)-(o)---'---'---'--(o)-(o)--'
-==================================
-`;
+const stations = { akihabara: 0, ikebukuro: 10 };
+const train = load("train");
 
-aa.split("\n").forEach((line) => print(line));
-say("降りるのは10駅先の池袋ですよね");
+const toText = (cell) => {
+  return { char: pickChar(cell), color: cell.color };
+};
+
+train
+  .toRows(104)
+  .map((row) => row.map(toText))
+  .forEach((line) => print(line));
+
+say(`降りるのは${stations.ikebukuro}駅先の池袋ですよね`);
 </script>
-<script type="text/plain" class="src" data-name="odoriko.js" data-bg="#4a1f5c" data-fg="#ffe08a">
+<script type="text/plain" class="src" data-name="odoriko.js" data-bg="#0a0618">
 // サカナクションの曲 × 船首で踊る少年
-const { print, say } = require("./screen");
+const { load, pickChar, print, say } = require("./ascii");
 
-const aa = String.raw`
-    *        .        *       .
-         .      .---.
-   .           ( #-# )     *
-          __    '-.-'
-            \_____|_____
-                  |     \__
-     *            |          .
-                 / \
- __             /   \            __
- \ '-._________/_____\________.-' /
-  \  <>  <>  <>  <>  <>  <>  <>  /
-   '-.________________________.-'
-~~~~ ~~~~~ ~~ ~~~~~~ ~~~ ~~~~~ ~~~~
-`;
+const song = { title: "夜の踊り子", year: 2012 };
+const night = load("dancer").toRows(104);
 
-aa.split("\n").forEach((line) => print(line));
-say("夜の踊り子");
+function draw(row) {
+  const line = [];
+  for (const cell of row) {
+    line.push({ char: pickChar(cell), color: cell.color });
+  }
+  print(line);
+}
+
+night.forEach(draw);
+say(song.title);
 </script>
-<script type="text/plain" class="src" data-name="dopagaki.js" data-bg="#e8265c" data-fg="#fff3f6">
+<script type="text/plain" class="src" data-name="dopagaki.js" data-bg="#0c0312">
 // ドーパミン中毒のガキ、略してドパガキ
-const { print, say } = require("./screen");
+const { load, pickChar, print, say } = require("./ascii");
 
-const aa = String.raw`
-        .---------------.
-        |     [===]     |
-        |---------------|
-  \ | / |   \(^o^)/  <3 | \ | /
- -- * --|     | |   999K|-- * --
-  / | \ |    _/ \_      | / | \
-        |---------------|
-        | NEXT NEXT NEXT|
-        |      /\       |
-        |     /||\      |
-        |      ||       |
-        '------( )------'
-`;
+const patience = 3;
+const rows = load("phone").toRows(104);
 
-aa.split("\n").forEach((line) => print(line));
-say("3秒も待てない");
+while (rows.length > 0) {
+  const next = rows.shift();
+  print(next.map((cell) => ({
+    char: pickChar(cell),
+    color: cell.color,
+  })));
+}
+
+say(`${patience}秒も待てない`);
 </script>
-<script type="text/plain" class="src" data-name="spiki.js" data-bg="#f3b23c" data-fg="#3a1d4d">
+<script type="text/plain" class="src" data-name="spiki.js" data-bg="#0b0718">
 // トリッカルのスピッキー発、半角カナの生き物
-const { print, say } = require("./screen");
+const { load, pickChar, print, say } = require("./ascii");
 
-const aa = String.raw`
-      .-"""""""-.
-    .'           '.
-   /   \       /   \
-  |    (T)   (T)    |
-  |     ;  _  ;     |       _|_
-  |     ; (O) ;     |     .'   '.
- /|                 |\___| ^   ^ |
-/ |                 |    |  vVv  |
-  |                 |     '.___.'
-  |  .-.  .-.  .-.  |
-   \/   \/   \/   \/
-`;
+const ghost = load("ghost");
+const voice = "ﾁｮﾜﾖｰ";
 
-aa.split("\n").forEach((line) => print(line));
-say("ﾁｮﾜﾖｰ");
+ghost.toRows(104).forEach((row) => {
+  const line = row.map((cell) => {
+    const char = pickChar(cell);
+    return { char, color: cell.color };
+  });
+  print(line);
+});
+
+say(voice);
 </script>
-<script type="text/plain" class="src" data-name="cat.js" data-bg="" data-fg="">
-// ねこを出すだけのプログラム
-const { dot, say } = require("./canvas");
+<script type="text/plain" class="src" data-name="shake.js" data-bg="#04120d">
+// クリスマスに再燃する怪人サモーンのネタ
+const { load, pickChar, print, say } = require("./ascii");
 
-const neko = `
+const menu = { chicken: false, salmon: true };
+const dish = menu.salmon ? "シャケ" : "チキン";
+
+for (const row of load("salmon").toRows(104)) {
+  print(row.map((cell) => ({
+    char: pickChar(cell),
+    color: cell.color,
+  })));
+}
+
+say(`クリスマスには${dish}を食え`);
+</script>
+<script type="text/plain" class="src" data-name="cat.js" data-bg="">
+// ねこを出すだけのプログラム
+const { load, dot, say } = require("./canvas");
+
+const memes = [
+  "完全に理解した",
+  "宇宙猫",
+  "ﾈｺﾁｬﾝ!!",
+  "それな（それではない）",
+  "知らんけど",
+  "進捗ダメです",
+  "すべてを猫に任せろ",
+  "にゃーん",
+];
+
+const cat = load("cat");
+cat.dots.forEach(({ x, y, color }) => dot(x, y, color));
+
+const pick = Math.floor(Math.random() * memes.length);
+say(memes[pick]);
+</script>
+<script type="text/plain" id="cat">
 ..K.........K..
 .KOK.......KOK.
 .KPOKKKKKKKOPK.
@@ -244,38 +308,13 @@ KOOOOWKWKWOOOOK
 ..KOOWWWWWOOKKK
 ..KOKOWWWOKOKOK
 ..KKKKKKKKKKKK.
-`;
-
-const color = {
-  K: "#33262a",
-  O: "#f29a38",
-  W: "#fff6e5",
-  P: "#f58fa5",
-};
-
-const memes = [
-  "完全に理解した",
-  "宇宙猫",
-  "ﾈｺﾁｬﾝ!!",
-  "それな（それではない）",
-  "知らんけど",
-  "進捗ダメです",
-  "すべてを猫に任せろ",
-  "にゃーん",
-];
-
-neko.trim().split("\n").forEach((row, y) => {
-  [...row].forEach((c, x) => dot(x, y, color[c]));
-});
-
-say(memes[Math.floor(Math.random() * memes.length)]);
 </script>
 <script>
 {
 const $=id=>document.getElementById(id),FILES=[...document.querySelectorAll('.src')].map(s=>({...s.dataset,code:s.textContent.trim()}));
 let file=0,SRC=FILES[0].code;
-const WORDS=['const','console','color','require','neko','memes','trim','split','forEach','row','dot','say','String','print','line','Math','floor','random','length'];
-const TOK=/(\/\/.*)|("[^"\n]*"?|`[^`]*`?)|\b(const)\b|(=>)|([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*)|(\d+)/g,CLS=['com','str','kw','kw','fn','var','num'];
+const WORDS=['const','console','color','require','neko','memes','trim','split','forEach','row','cat','dot','say','load','pickChar','print','line','cell','rows','toRows','stations','patience','return','function','Math','floor','random','length'];
+const TOK=/(\/\/.*)|("[^"\n]*"?|`[^`]*`?)|\b(const|for|of|while|return|function)\b|(=>)|([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*)|(\d+)/g,CLS=['com','str','kw','kw','fn','var','num'];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const touch=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let pos=0,timer=0,runId=0,lastKey=0;
@@ -309,6 +348,58 @@ function draw(){
   $('sug').innerHTML=hit.map(v=>`<div>${v}</div>`).join('');
   $('sug').style.cssText=`left:${x}px;top:${y+22}px`;
 }
+// ---- 絵を文字に変換する（require("./ascii") の中身）----
+// 1マスを4×8に分け、明暗の形がいちばん近い文字を選ぶ
+const SX=4,SY=8,PICS={};
+let glyphs=[];
+const pixels=(w,h,paint)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});paint(g);return g.getImageData(0,0,w,h).data};
+function buildGlyphs(){
+  const W=24,H=40,all=[];
+  for(let n=32;n<127;n++){
+    const d=pixels(W,H,g=>{g.fillStyle='#fff';g.font='40px "JetBrains Mono",Consolas,Menlo,monospace';g.textBaseline='alphabetic';g.fillText(String.fromCharCode(n),0,31)});
+    const v=new Float32Array(SX*SY);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)v[(y*SY/H|0)*SX+(x*SX/W|0)]+=d[(y*W+x)*4+3]/255/(W*H/SX/SY);
+    all.push({char:String.fromCharCode(n),v});
+  }
+  const top=Math.max(...all.map(g=>g.v.reduce((a,b)=>a+b)/g.v.length));
+  glyphs=all.map(g=>({char:g.char,v:g.v.map(a=>Math.min(1.25,a/top*.9))}));
+}
+function pickChar(cell){
+  let best=' ',min=Infinity;
+  for(const g of glyphs){
+    let e=0,sum=0;
+    for(let i=0;i<g.v.length;i++){const d=g.v[i]-cell.light[i];e+=d*d;sum+=d}
+    e+=sum*sum/g.v.length*1.5; // 全体の明るさも合わせる
+    if(e<min){min=e;best=g.char}
+  }
+  return best;
+}
+function toRows(img,cols){
+  const n=Math.round(cols*.6*.75),w=cols*SX,h=n*SY,d=pixels(w,h,g=>g.drawImage(img,0,0,w,h)),rows=[];
+  for(let y=0;y<n;y++){
+    const row=[];
+    for(let x=0;x<cols;x++){
+      const light=[],rgb=[0,0,0];
+      for(let j=0;j<SY;j++)for(let i=0;i<SX;i++){
+        const p=((y*SY+j)*w+x*SX+i)*4,l=(d[p]*.3+d[p+1]*.59+d[p+2]*.11)/255;
+        light.push(l<.09?0:Math.min(1,l**.8*1.05));
+        for(let k=0;k<3;k++)rgb[k]+=d[p+k]*l;
+      }
+      const m=Math.max(...rgb)||1;
+      row.push({light,color:'#'+rgb.map(v=>(Math.round(v/m*15)).toString(16)).join('')});
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+const ready=Promise.all([document.fonts.load('40px "JetBrains Mono"').catch(()=>{}),...[...document.querySelectorAll('.pic')].map(s=>{
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.textContent);PICS[s.dataset.name]=im;return im.decode();
+})]).then(buildGlyphs);
+const FUR={K:'#33262a',O:'#f29a38',W:'#fff6e5',P:'#f58fa5'};
+const cat={dots:$('cat').textContent.trim().split('\n').flatMap((r,y)=>[...r].map((c,x)=>({x,y,color:FUR[c]})))};
+const load=name=>name==='cat'?cat:{toRows:cols=>toRows(PICS[name],cols)};
+const lineHTML=l=>{let h='',c='';for(const{char,color}of l){if(color!==c&&char!==' '){h+=(c?'</span>':'')+`<span style="color:${color}">`;c=color}h+=esc(char)}return h+(c?'</span>':'')};
+
 function type(){
   if(done())return;
   pos+=3+Math.floor(Math.random()*4);
@@ -318,31 +409,34 @@ function type(){
 }
 function log(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;$('term').append(d);$('term').scrollTop=1e6}
 
-function run(){
+async function run(){
   clearInterval(timer);
-  const id=++runId,dots=[],lines=[];let word='';
+  const id=++runId;
+  await ready;
+  if(id!==runId)return;
+  const dots=[],lines=[];let word='';
   log('$ node '+FILES[file].name);
-  const canvas={dot:(x,y,c)=>{if(c)dots.push([x,y,c])},print:l=>{lines.push(l)},say:t=>{word=t}};
+  const canvas={load,pickChar,dot:(x,y,c)=>{if(c)dots.push([x,y,c])},print:l=>{lines.push(l)},say:t=>{word=t}};
   try{new Function('require',SRC.slice(0,pos))(()=>canvas)}
   catch(e){log(`${e.name}: ${e.message}`,'err');if(!done())log('まだ書きかけです');return}
-  const f=FILES[file],art=lines.join('\n').replace(/^\n+|\s+$/g,'');
+  const f=FILES[file],art=lines.length>0,rows=lines.map(lineHTML);
   if(!(dots.length||art)||!word){log('（まだ何も起きない）');return}
   $('main').classList.add('split');$('out').hidden=false;$('say').hidden=true;$('kb').blur();
-  $('stage').style.background=f.bg;$('stage').style.color=f.fg;
+  $('stage').style.background=f.bg;
   $('cv').hidden=!!art;$('aa').hidden=!art;$('aa').textContent='';
   const g=$('cv').getContext('2d');g.clearRect(0,0,15,15);
-  const rows=art.split('\n'),total=art?rows.length:dots.length;
+  const total=art?rows.length:dots.length;
   let i=0;
   const end=()=>{$('say').textContent=word;$('say').hidden=false;log(word);log('終わり');$('hint').hidden=true};
   const put=()=>{
-    if(art){i++;$('aa').textContent=rows.map((l,n)=>n<i?l:' ').join('\n');return}
+    if(art){i++;$('aa').innerHTML=rows.map((l,n)=>n<i?l:' ').join('\n');return}
     const[x,y,c]=dots[i++];g.fillStyle=c;g.fillRect(x,y,1,1)};
-  draw();$('hint').hidden=true;size(rows,word);
+  draw();$('hint').hidden=true;size(art?lines:[[0]],word);
   if(still){while(i<total)put();end();return}
   timer=setInterval(()=>{
     for(let k=0;k<(art?1:3)&&i<total;k++)put();
     if(i>=total){clearInterval(timer);setTimeout(()=>{if(id===runId)end()},350)}
-  },art?70:16);
+  },art?32:16);
 }
 // アスキーアートを枠いっぱいに収める（等幅の1文字は約0.6em）
 let shown=null,said='';
@@ -350,7 +444,7 @@ function size(rows=shown,word=said){
   said=word;if(!(shown=rows))return;
   const s=$('stage'),cols=Math.max(...rows.map(l=>l.length)),big=Math.min(44,s.clientHeight*.1,(s.clientWidth-84)/word.length);
   $('say').style.fontSize=big+'px';
-  $('aa').style.fontSize=Math.min((s.clientWidth-32)/(cols*.605),(s.clientHeight-74-big*1.25)/(rows.length*1.2),26)+'px';
+  $('aa').style.fontSize=Math.min((s.clientWidth-32)/(cols*.605),(s.clientHeight-74-big*1.25)/(rows.length))+'px';
 }
 function open(n){
   clearInterval(timer);runId++;pos=0;shown=null;
