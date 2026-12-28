@@ -1,4 +1,4 @@
-# カタカタ猫の動く絵を作ったスクリプトの控え。元写真（CC BY 2.0、一覧は index.html の #credits）と切り抜き画像は含まない
+# ミームコードの動く絵を作ったスクリプトの控え。元写真（CC BY 2.0、一覧は index.html の #credits）と切り抜き画像は含まない
 import cv2,sys,os,math,random,warnings
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageEnhance

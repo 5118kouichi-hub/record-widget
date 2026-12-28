@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>カタカタ猫</title>
+<title>ミームコード</title>
 <meta name="description" content="適当にキーを叩くだけで、きれいなコードが書き上がる。Alt+Dで実行すると…">
-<link rel="canonical" href="https://5118kouichi-hub.github.io/katakata-neko/">
+<link rel="canonical" href="https://5118kouichi-hub.github.io/meme-code/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://5118kouichi-hub.github.io/katakata-neko/">
-<meta property="og:title" content="カタカタ猫">
+<meta property="og:url" content="https://5118kouichi-hub.github.io/meme-code/">
+<meta property="og:title" content="ミームコード">
 <meta property="og:description" content="適当にキーを叩くだけで、きれいなコードが書き上がる。Alt+Dで実行すると…">
-<meta property="og:image" content="https://5118kouichi-hub.github.io/katakata-neko/og.png">
+<meta property="og:image" content="https://5118kouichi-hub.github.io/meme-code/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="適当にキーを叩くだけで、コードエディタ風の画面にきれいなJavaScriptが書き上がっていく遊び。書き終えて Alt+D を押すと実行され、2026年に流行ったネットミームを、本物の写真を切り抜いて動かした色付きアスキーアートかドット絵の猫が、ひとことと一緒に出て終わる。ネタは毎回ランダムで、毒うさぎ、テキサスのBBQ、船首で踊るペンギンや6-7をやる熊などが出る。Hacker Typer 風のジョークサイト。VS Code風の見た目で、スマホではタップでも打てる。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono&display=swap">
@@ -907,7 +907,7 @@ function credit(){
 }
 function share(word){
   const a=document.createElement('a');a.className='share';a.target='_blank';a.rel='noopener';a.textContent='結果をXに投稿';
-  a.href='https://x.com/intent/post?'+new URLSearchParams({text:`適当にキーボードを叩いてたら「${word}」が出た\n#カタカタ猫`,url:'https://5118kouichi-hub.github.io/katakata-neko/'});
+  a.href='https://x.com/intent/post?'+new URLSearchParams({text:`適当にキーボードを叩いてたら「${word}」が出た\n#ミームコード`,url:'https://5118kouichi-hub.github.io/meme-code/'});
   $('term').append(a);$('term').scrollTop=1e6;
 }
 async function run(){
@@ -972,7 +972,7 @@ function open(n){
   try{localStorage.setItem('neta',FILES[n].name)}catch{}
   file=n;SRC=FILES[n].code;steps=script(SRC);rest=0;warm(SRC.match(/load\("(\w+)"/)[1],n);
   $('main').classList.remove('split');$('out').hidden=true;$('term').textContent='';
-  $('tab').textContent=FILES[n].name;$('ttl').textContent=FILES[n].name+' - カタカタ猫';
+  $('tab').textContent=FILES[n].name;$('ttl').textContent=FILES[n].name+' - ミームコード';
   $('files').innerHTML=FILES.map((f,i)=>`<button data-i="${i}"${i===n?' class="on" aria-current="true"':''}><i>JS</i>${f.name}</button>`).join('');
   draw();$('ed').focus({preventScroll:true});
 }
